@@ -62,9 +62,9 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", probe, { once: true });
   else probe();
 
-  /* ── سرویس‌ورکر PWA (فقط HTTPS) ── */
+  /* ── سرویس‌ورکر PWA (فقط زمینهٔ امن: HTTPS یا localhost) ── */
   try {
-    if ("serviceWorker" in navigator && location.protocol === "https:") {
+    if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
       var reg = function () {
         var b = (document.documentElement.getAttribute("data-tsext-build") || "1");
         navigator.serviceWorker.register("sw.js?v=" + b).catch(function () {});

@@ -1,0 +1,202 @@
+/* ============================================================================
+   web-pwa.css — ظاهر کارت‌های «نصب برنامه» و «نسخهٔ جدید» (web-pwa.js)
+   فقط هنگام نخستین نمایش کارت بارگذاری می‌شود. رنگ‌ها را web-pwa.js از توکن‌های پنل
+   (#tsext-host) روی خود کارت می‌گذارد؛ مقدارهای زیر فقط پیش‌فرض‌اند.
+   ظرف لایهٔ بالای مرورگر (popover) است، پس روی پنلِ تمام‌صفحه هم دیده می‌شود.
+   ============================================================================ */
+
+#tsext-pwa {
+  --pw-bg: #ffffff;
+  --pw-fg: #334155;
+  --pw-bright: #0f172a;
+  --pw-muted: #5b6b82;
+  --pw-border: #d6deea;
+  --pw-pri: #2563eb;
+  --pw-pri-fg: #ffffff;
+  --pw-ok: #16a34a;
+  --pw-shadow: 0 14px 38px rgba(15, 23, 42, 0.22), 0 2px 8px rgba(15, 23, 42, 0.12);
+
+  position: fixed;
+  inset: auto 0 var(--pw-bottom, 14px) 0;
+  margin: 0 auto;
+  padding: 0 10px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  z-index: 2147483647;
+  pointer-events: none;
+  color: var(--pw-fg);
+  font: 500 13px/1.7 Vazirmatn, Tahoma, Arial, sans-serif;
+  direction: rtl;
+  text-align: right;
+  -webkit-text-size-adjust: 100%;
+}
+#tsext-pwa[data-theme="dark"] {
+  --pw-bg: #111827;
+  --pw-fg: #dbe4ee;
+  --pw-bright: #ffffff;
+  --pw-muted: #aebbd0;
+  --pw-border: #2a3850;
+  --pw-ok: #34d399;
+  --pw-shadow: 0 16px 42px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+#tsext-pwa .pw-card {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--pw-border);
+  border-radius: 16px;
+  background: var(--pw-bg);
+  color: var(--pw-fg);
+  box-shadow: var(--pw-shadow);
+  box-sizing: border-box;
+  animation: pw-in 0.22s ease-out both;
+}
+
+#tsext-pwa .pw-ico {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+#tsext-pwa .pw-ico img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#tsext-pwa .pw-update .pw-ico {
+  background: rgba(22, 163, 74, 0.14);
+  color: var(--pw-ok);
+}
+#tsext-pwa .pw-refresh,
+#tsext-pwa .pw-share {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#tsext-pwa .pw-refresh {
+  width: 24px;
+  height: 24px;
+}
+#tsext-pwa .pw-share {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  margin: 0 2px;
+  vertical-align: -3px;
+  color: var(--pw-pri);
+}
+
+#tsext-pwa .pw-txt {
+  flex: 1 1 190px;
+  min-width: 0;
+}
+#tsext-pwa .pw-ttl {
+  display: block;
+  color: var(--pw-bright);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+#tsext-pwa .pw-sub {
+  display: block;
+  color: var(--pw-muted);
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+#tsext-pwa .pw-act {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 8px;
+}
+#tsext-pwa .pw-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: 700 13px/1 Vazirmatn, Tahoma, Arial, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#tsext-pwa .pw-pri {
+  background: var(--pw-pri);
+  color: var(--pw-pri-fg);
+}
+#tsext-pwa .pw-ghost {
+  border-color: var(--pw-border);
+  color: var(--pw-muted);
+}
+#tsext-pwa .pw-btn:hover:not([disabled]) {
+  filter: brightness(1.08);
+}
+#tsext-pwa .pw-ghost:hover:not([disabled]) {
+  color: var(--pw-bright);
+}
+#tsext-pwa .pw-btn:focus-visible {
+  outline: 2px solid var(--pw-pri);
+  outline-offset: 2px;
+}
+#tsext-pwa .pw-btn[disabled] {
+  opacity: 0.65;
+  cursor: default;
+}
+
+/* لمسی: دکمه‌ها به اندازهٔ انگشت */
+@media (pointer: coarse) {
+  #tsext-pwa .pw-btn {
+    min-height: 44px;
+  }
+}
+/* گوشی باریک: دکمه‌ها زیر متن و هم‌عرض */
+@media (max-width: 480px) {
+  #tsext-pwa .pw-act {
+    flex: 1 1 100%;
+  }
+  #tsext-pwa .pw-btn {
+    flex: 1 1 0;
+  }
+}
+
+/* پیغام‌های اتصال (web-adapter) بالای کارت می‌نشینند و رویش نمی‌افتند */
+#tsext-web-notices {
+  bottom: calc(var(--pwa-nav, 0px) + var(--pwa-lift, 0px) + 14px) !important;
+}
+
+@keyframes pw-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tsext-pwa .pw-card {
+    animation: none;
+  }
+}

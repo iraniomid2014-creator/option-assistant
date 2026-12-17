@@ -33,18 +33,18 @@
 #tsext-host .tsext-bcs-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(212px,.4fr) minmax(236px,.44fr);gap:12px;direction:ltr;min-height:460px}
 #tsext-host .tsext-bcs-grid>*{direction:rtl;min-width:0;min-height:0}
 #tsext-host .tsext-bcs-charts,#tsext-host .tsext-bcs-tablecard,#tsext-host .tsext-bcs-side{border:1px solid var(--tsext-border);border-radius:16px;background:var(--tsext-panel);box-shadow:0 1px 2px rgba(15,23,42,.04)}
-#tsext-host .tsext-bcs-charts{display:flex;flex-direction:column;padding:8px 10px 6px;gap:5px;overflow:hidden}
+/* چهار نمودار: تا جایی که پهنای ستون اجازه می‌دهد دو‌ستونه (۲×۲) تا نمودارها پهن و کم‌ارتفاع نشوند؛ در ستون خیلی تنگ زیر هم می‌آیند */
+#tsext-host .tsext-bcs-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(max(190px,calc(50% - 7px)),1fr));grid-auto-rows:minmax(0,1fr);gap:8px 12px;padding:8px 10px 6px;overflow:hidden}
 /* هر نمودار */
-#tsext-host .tsext-bcs-ch{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:3px}
-#tsext-host .tsext-bcs-ch[data-ch="d"]{flex-grow:1.4}
-#tsext-host .tsext-bcs-chh{display:flex;align-items:baseline;gap:8px;font-size:12px;line-height:1.3;white-space:nowrap}
-#tsext-host .tsext-bcs-chh b{font-size:12.5px;font-weight:900}
-#tsext-host .tsext-bcs-chh small{color:var(--tsext-muted);font-size:10.5px}
-#tsext-host .tsext-bcs-charts.hov .tsext-bcs-chh small{display:none}
-#tsext-host .tsext-bcs-chh .rd{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;direction:rtl;font-size:10.5px;color:var(--tsext-muted);font-variant-numeric:tabular-nums}
-#tsext-host .tsext-bcs-chh .lastv{font-style:normal;font-weight:900;font-size:12px;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--tsext-fg) 7%,transparent);margin-inline-start:auto}
+#tsext-host .tsext-bcs-ch{min-width:0;min-height:0;display:flex;flex-direction:column;gap:3px;container-type:inline-size}
+#tsext-host .tsext-bcs-chh{display:flex;align-items:baseline;gap:8px;min-width:0;min-height:18px;font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden}
+#tsext-host .tsext-bcs-chh b{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;font-weight:900}
+#tsext-host .tsext-bcs-chh small{flex:0 1000 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--tsext-muted);font-size:10.5px}
+#tsext-host .tsext-bcs-chh .lastv{flex:0 0 auto;font-style:normal;font-weight:900;font-size:12px;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--tsext-fg) 7%,transparent);margin-inline-start:auto}
 #tsext-host .tsext-bcs-chh .lastv.live{background:var(--tsext-accent);color:#fff}
-#tsext-host .tsext-bcs-plot{position:relative;flex:1 1 0;min-height:56px;direction:ltr;border:1px solid var(--tsext-border);border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--tsext-fg) 2.5%,transparent)}
+/* نمودار باریک: شرح دومِ عنوان (اعمال و روز) جا ندارد؛ در راهنمای عنوان هست */
+@container (max-width:280px){#tsext-host .tsext-bcs-chh small{display:none}}
+#tsext-host .tsext-bcs-plot{position:relative;flex:1 1 0;min-height:56px;direction:ltr;border:1px solid var(--tsext-border);border-radius:10px;overflow:hidden;background:color-mix(in srgb,var(--tsext-fg) 2.5%,transparent);cursor:crosshair;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 #tsext-host .tsext-bcs-plot.is-empty{display:flex;align-items:center;justify-content:center;color:var(--tsext-muted);font-size:11.5px}
 #tsext-host .tsext-bcs-plot svg{position:absolute;inset:0;width:100%;height:100%}
 #tsext-host .tsext-bcs-plot .g{stroke:color-mix(in srgb,var(--tsext-fg) 9%,transparent);stroke-width:1;vector-effect:non-scaling-stroke}
@@ -66,8 +66,24 @@
 #tsext-host .tsext-bcs-tag.edge-b{top:auto;bottom:3px;transform:none}
 #tsext-host .tsext-bcs-tag.edge-t{top:3px;transform:none}
 #tsext-host .tsext-bcs-plot .xh{display:none;position:absolute;top:0;bottom:0;width:0;border-left:1px dashed color-mix(in srgb,var(--tsext-fg) 45%,transparent);pointer-events:none}
+/* برگهٔ مشخصات کندل: کنار خود کندل، داخل نمودار */
+#tsext-host .tsext-bcs-plot .ctip{display:none;position:absolute;z-index:3;pointer-events:none;direction:rtl;padding:5px 10px 6px;border-radius:9px;border:1px solid color-mix(in srgb,var(--tsext-fg) 22%,var(--tsext-border));background:color-mix(in srgb,var(--tsext-panel) 95%,transparent);box-shadow:0 4px 16px rgba(15,23,42,.2);color:var(--tsext-fg);font-size:11.5px;line-height:1.4;white-space:nowrap}
+#tsext-host .tsext-bcs-plot .ctip .td{display:block;margin-bottom:3px;text-align:center;font-size:11px;font-weight:800;color:var(--tsext-muted);font-variant-numeric:tabular-nums}
+#tsext-host .tsext-bcs-plot .ctip .tg{display:grid;grid-template-columns:auto auto;gap:2px 14px}
+#tsext-host .tsext-bcs-plot .ctip .tg span{display:flex;align-items:baseline;justify-content:space-between;gap:7px}
+#tsext-host .tsext-bcs-plot .ctip.c1 .tg{grid-template-columns:auto;gap:2px 0}
+#tsext-host .tsext-bcs-plot .ctip.c1 .tg span{gap:12px}
+#tsext-host .tsext-bcs-plot .ctip em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--tsext-muted)}
+#tsext-host .tsext-bcs-plot .ctip i{font-style:normal;font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums}
+#tsext-host .tsext-bcs-plot .ctip i.up{color:var(--tsext-green)}
+#tsext-host .tsext-bcs-plot .ctip i.dn{color:var(--tsext-red)}
+#tsext-host .tsext-bcs-plot .ctip .na{display:block;text-align:center;font-size:11px;color:var(--tsext-muted)}
 #tsext-host .tsext-bcs-xaxis{position:relative;height:15px;direction:ltr;font-size:10px;color:var(--tsext-muted)}
 #tsext-host .tsext-bcs-xaxis span{position:absolute;top:1px;transform:translateX(-50%);white-space:nowrap}
+#tsext-host .tsext-bcs-xaxis span.x{visibility:hidden}
+/* تاریخ اول و آخر به لبهٔ نمودار می‌چسبند تا بریده نشوند */
+#tsext-host .tsext-bcs-xaxis span.fst{left:0;transform:none}
+#tsext-host .tsext-bcs-xaxis span.lst{right:0;transform:none}
 /* جدول */
 #tsext-host .tsext-bcs-tablecard{display:flex;flex-direction:column;overflow:hidden}
 #tsext-host .tsext-bcs-tablecard>header{display:flex;flex-direction:column;gap:2px;padding:10px 12px 8px;border-bottom:1px solid var(--tsext-border)}
@@ -119,9 +135,10 @@
 #tsext-host .tsext-bcs-nrow .lbl{font-size:11px;font-weight:700;color:var(--tsext-muted)}
 #tsext-host .tsext-bcs-nrow .ctl{display:flex;align-items:center;gap:8px}
 #tsext-host .tsext-bcs-nrow .or{font-size:11px;color:var(--tsext-muted);font-weight:700}
-#tsext-host .tsext-bcs-nrow .tsext-bcs-n{height:26px;padding:0 12px;border:1px solid var(--tsext-border);background:var(--tsext-panel)}
+#tsext-host .tsext-bcs-nrow .tsext-bcs-n{height:26px;padding:0 12px;border:1px solid color-mix(in srgb,var(--tsext-accent) 55%,var(--tsext-border));background:color-mix(in srgb,var(--tsext-accent) 9%,var(--tsext-panel))}
+#tsext-host .tsext-bcs-nrow .tsext-bcs-n:hover{background:color-mix(in srgb,var(--tsext-accent) 17%,var(--tsext-panel))}
 #tsext-host .tsext-bcs-nrow .tsext-bcs-n.on{border-color:var(--tsext-accent);background:var(--tsext-accent);color:#fff}
-#tsext-host .tsext-bcs-nrow .tsext-bcs-nin{width:76px;height:26px;border:1px solid var(--tsext-border);border-radius:8px}
+#tsext-host .tsext-bcs-nrow .tsext-bcs-nin{width:76px;height:26px;border:1px solid color-mix(in srgb,var(--tsext-fg) 30%,var(--tsext-border));border-radius:8px}
 #tsext-host .tsext-bcs-rng{display:flex;flex-direction:column;gap:6px}
 #tsext-host .tsext-bcs-rng .r{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:8px;padding:5px 10px;border-radius:10px;border:1px solid var(--tsext-border);background:color-mix(in srgb,var(--tsext-fg) 2.5%,transparent)}
 #tsext-host .tsext-bcs-rng em{font-style:normal;font-size:11px;font-weight:800;color:var(--tsext-muted)}
@@ -138,8 +155,10 @@
 #tsext-host .tsext-bcs-prof .vc i{display:block;width:100%;min-height:1px;border-radius:3px 3px 0 0;background:color-mix(in srgb,var(--tsext-accent) 50%,transparent)}
 #tsext-host .tsext-bcs-prof .vc.poc i{background:var(--tsext-accent)}
 #tsext-host .tsext-bcs-prof .vc.live{background:color-mix(in srgb,var(--tsext-green) 16%,transparent);box-shadow:0 0 0 1.5px var(--tsext-green)}
-#tsext-host .tsext-bcs-prof .vlabs{display:grid;gap:2px;font-size:9.5px;font-variant-numeric:tabular-nums;color:var(--tsext-muted)}
-#tsext-host .tsext-bcs-prof .vlabs span{display:block;text-align:center;white-space:nowrap;overflow:visible;min-width:0}
+#tsext-host .tsext-bcs-prof .vlabs{display:grid;gap:2px;height:13px;font-size:9.5px;line-height:13px;font-variant-numeric:tabular-nums;color:var(--tsext-muted)}
+#tsext-host .tsext-bcs-prof .vlabs span{position:relative;display:block;min-width:0}
+#tsext-host .tsext-bcs-prof .vlabs span i{position:absolute;top:0;left:50%;transform:translateX(-50%);font-style:normal;white-space:nowrap}
+#tsext-host .tsext-bcs-prof .vlabs span.x{visibility:hidden}
 #tsext-host .tsext-bcs-prof .vsum{font-size:10.5px;color:var(--tsext-muted);font-weight:600}
 #tsext-host .tsext-bcs-prof .vsum b{color:var(--tsext-fg);font-weight:900}
 #tsext-host .tsext-bcs-prof .msg{padding:18px 6px;text-align:center;font-size:11px;color:var(--tsext-muted);font-weight:600}
@@ -150,26 +169,25 @@
 /* صفحهٔ باریک: ستون‌ها زیر هم */
 @media (max-width:980px){
   #tsext-host .tsext-bcs-grid{grid-template-columns:minmax(0,1fr);height:auto!important}
-  #tsext-host .tsext-bcs-ch{min-height:150px}
+  #tsext-host .tsext-bcs-charts{grid-auto-rows:minmax(228px,auto)}
   #tsext-host .tsext-bcs-scroll{max-height:320px}
 }
-/* برچسب صف خرید / فروش نماد پایه */
-#tsext-host .tsext-queue-badge{display:inline-flex;align-items:center;gap:8px;margin-inline:auto;padding:6px 16px;border-radius:999px;font-size:13.5px;font-weight:900;border:2px solid transparent;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-#tsext-host .tsext-queue-badge[hidden]{display:none}
-#tsext-host .tsext-queue-badge small{font-weight:600;opacity:.85}
-#tsext-host .tsext-queue-badge .tsext-qb-dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:tsext-qb-pulse 1.4s ease-in-out infinite}
-#tsext-host .tsext-queue-badge.is-buy{color:#047857;background:rgba(16,185,129,.14);border-color:#10b981}
-#tsext-host .tsext-queue-badge.is-sell{color:#b91c1c;background:rgba(239,68,68,.14);border-color:#ef4444}
-@keyframes tsext-qb-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
-@media (prefers-reduced-motion:reduce){#tsext-host .tsext-queue-badge .tsext-qb-dot{animation:none}}
+@media (pointer:coarse){
+  #tsext-host .tsext-bcs-plot .ctip{font-size:12.5px}
+  #tsext-host .tsext-bcs-plot .ctip i{font-size:13.5px}
+}
 /* سلول سود وقتی قیمت قابل اتکا نیست (معامله نشده / صف خالی / بدون خریدار / کم‌معامله) */
 /* قاعده‌های !important باید در اولین لایه باشند تا از !important لایه‌های دیگر جلو بیفتند */
 @layer tsext-v2{
 #tsext-host .tsext-bar-profit.tsext-profit-issue{color:#b45309!important;background:rgba(245,158,11,.14)!important;font-size:11.5px!important;font-weight:800!important;white-space:nowrap}
 #tsext-host .tsext-bar.tsext-incomplete .tsext-bar-profit.tsext-profit-issue{color:#b45309!important;background:rgba(245,158,11,.14)!important}
+/* «همه روزها» (حالت فعال): قاعدهٔ عمومی دکمه‌ها رنگ متن را !important تیره می‌کند و روی زمینهٔ سرمه‌ای در تم روشن خوانا نبود */
+#tsext-host .tsext-bcs-nrow .tsext-bcs-n.on{color:#fff!important}
 /* چک‌باکس «فقط قابل‌معامله» کنار چیپ‌های کلاس (سمت راست) بماند، نه ته ردیف */
 #tsext-host #tsext-display-settings .tsext-ds-row-class .tsext-class-filter-host{flex:0 1 auto!important}
 #tsext-host #tsext-display-settings .tsext-ds-row-class{justify-content:flex-start!important}
+/* ردیف فیلترها (ترتیب، قیمت، نمایش، چیدمان، ماه) وقتی جا نشد به خط بعد برود؛ در عرض‌های میانی «ماه» از لبه بیرون می‌زد */
+#tsext-host #tsext-display-settings .tsext-ds-row-controls{flex-wrap:wrap!important}
 /* با باز شدن جزئیات/حالت باریک، عنوان فیلترها (ترتیب، قیمت، …) حفظ شود؛ ردیف لازم شد بشکند و فشرده نشود */
 #tsext-host.tsext-with-ob #tsext-display-settings .tsext-ds-inline .tsext-mini,#tsext-host.tsext-narrow #tsext-display-settings .tsext-ds-inline .tsext-mini{display:inline!important}
 #tsext-host.tsext-with-ob #tsext-display-settings .tsext-ds-row-controls,#tsext-host.tsext-narrow #tsext-display-settings .tsext-ds-row-controls{flex-wrap:wrap!important;gap:5px 10px!important}
@@ -187,4 +205,14 @@
 /* حالت اسپرد: ردیف شبکهٔ نوار «دیدبان فرصت‌ها» هم جمع شود تا فضا آزاد شود */
 @layer tsext-v2{
 html.tsext-pro body.tsext-pro #tsext-host.tsext-bcs-on{--pr-wl-h:0px!important}
+/* دکمهٔ ⇄ (مقایسه) روی لبهٔ گروه دکمه‌های ردیف شناور است؛ جایش رزرو می‌شود تا وقتی ردیف باریک است (جزئیات باز) روی «جزئیات» نیفتد */
+#tsext-host .tsext-bar-actions:has(>.tsext-bar-cmp){padding-inline-end:24px!important}
 }
+/* نوار وضعیت در صفحهٔ تک‌ستونه به پایین می‌چسبد و محتوا از زیرش رد می‌شود؛ زمینهٔ نیمه‌شفاف نوشتهٔ زیرش را کم‌رنگ نشان می‌داد */
+@media (max-width:980px){
+@layer tsext-v2{
+html.tsext-pro #tsext-host #tsext-status{background:var(--tsext-bg)!important}
+}
+}
+/* نوار هشدار تغییر ساختار داده: نوشتهٔ بلند (نام فیلدها) باید در عرض ستون بشکند، نه اینکه بریده شود */
+#tsext-host .tsext-health-banner .tsext-health-txt{min-width:0;overflow-wrap:anywhere}

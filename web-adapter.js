@@ -1,1 +1,170 @@
-(function(){"use strict";if(window.__tsextWebAdapter)return;var k=document.documentElement,y=k.getAttribute("data-tsext-build")||"",f=k.getAttribute("data-tsext-version")||"",_=/(^|\.)tsetmc\.com$/i,B=6e4,I=3,a=window.__tsextWebAdapter={build:y,version:f,net:{ok:0,fail:0,streak:0,http:0,state:"unknown"},update:{available:!1,remoteBuild:"",remoteVersion:"",checks:0,dismissedFor:""}};try{var c=window.chrome;(!c||typeof c!="object")&&(c={},window.chrome=c),c.runtime||(c.runtime={}),typeof c.runtime.getManifest!="function"&&(c.runtime.getManifest=function(){return{manifest_version:3,name:"\u062F\u0633\u062A\u06CC\u0627\u0631 \u0647\u0648\u0634\u0645\u0646\u062F \u0622\u067E\u0634\u0646",version:f||"0.0.0"}})}catch{}function h(){try{if(!f)return;document.title="\u062F\u0633\u062A\u06CC\u0627\u0631 \u0647\u0648\u0634\u0645\u0646\u062F \u0622\u067E\u0634\u0646 \u2014 v"+f;var e=document.getElementById("tsext-version-badge");e||(e=document.createElement("div"),e.id="tsext-version-badge",e.setAttribute("dir","ltr"),e.style.cssText="position:fixed;bottom:8px;left:10px;z-index:99999;font:11px/1.4 Vazirmatn,Tahoma,sans-serif;opacity:.55;pointer-events:none;user-select:none;color:inherit",(document.body||document.documentElement).appendChild(e)),e.textContent="v"+f}catch{}}document.readyState==="complete"?(h(),setTimeout(h,500)):window.addEventListener("load",function(){h(),setTimeout(h,500)},{once:!0});var n=null,m={},A="Vazirmatn,Tahoma,Arial,sans-serif",N={position:"fixed",inset:"auto auto 14px 50%",transform:"translateX(-50%)","z-index":"2147483647",margin:"0",padding:"0",border:"0",background:"transparent",overflow:"visible",width:"max-content","max-width":"min(94vw,640px)","flex-direction":"column",gap:"8px","align-items":"center","pointer-events":"none","font-family":A,direction:"rtl"},P={"pointer-events":"auto",display:"flex","align-items":"center",gap:"10px","flex-wrap":"wrap","justify-content":"center",padding:"9px 14px","border-radius":"10px","font-size":"12.5px","line-height":"1.8","font-weight":"700",color:"#f3f6fb",background:"#111a27",border:"1px solid #2b3a52","box-shadow":"0 8px 28px rgba(0,0,0,.45)","font-family":A},R={font:"inherit","font-weight":"900",cursor:"pointer",color:"#fff",background:"#16a34a",border:"0","border-radius":"8px",padding:"4px 12px"},D={background:"transparent",color:"#9fb0c7",border:"1px solid #2b3a52"},F={warn:"#f59e0b",info:"#22c55e"};function v(e,t){for(var r in t)e.style.setProperty(r,t[r])}function z(){return n&&n.isConnected?n:document.body?(n=document.getElementById("tsext-web-notices"),n||(n=document.createElement("div"),n.id="tsext-web-notices",n.setAttribute("dir","rtl"),n.setAttribute("role","status"),typeof n.showPopover=="function"&&n.setAttribute("popover","manual"),v(n,N),n.hasAttribute("popover")||n.style.setProperty("display","flex"),document.body.appendChild(n)),n):null}function H(){if(n&&n.hasAttribute("popover"))try{n.matches(":popover-open")||n.showPopover(),n.style.setProperty("display","flex")}catch{}}function V(){if(n&&n.hasAttribute("popover")&&!n.children.length)try{n.style.removeProperty("display"),n.matches(":popover-open")&&n.hidePopover()}catch{}}function l(e,t,r,s){var o=z();if(!o){document.addEventListener("DOMContentLoaded",function(){l(e,t,r,s)},{once:!0});return}var i=m[e];i||(i=document.createElement("div"),m[e]=i,o.appendChild(i)),i.className="tsw "+t,v(i,P),i.style.setProperty("border-color",F[t]||"#2b3a52"),i.textContent="";var p=document.createElement("span");p.textContent=r,i.appendChild(p),(s||[]).forEach(function(C){var d=document.createElement("button");d.type="button",d.textContent=C.label,v(d,R),C.ghost&&(d.className="ghost",v(d,D)),d.addEventListener("click",C.onClick),i.appendChild(d)}),H()}function x(e){var t=m[e];t&&t.parentNode&&t.parentNode.removeChild(t),delete m[e],V()}var u=typeof window.fetch=="function"?window.fetch.bind(window):null,g=!1;function K(e){try{var t=typeof e=="string"?e:e&&e.url||String(e);return _.test(new URL(t,location.href).hostname)}catch{return!1}}function M(e){try{return typeof e=="string"?e:e&&e.url||String(e)}catch{return""}}var S={"cache-control":1,pragma:1};function G(e){if(!e||!e.headers)return e;var t={},r;for(r in e)Object.prototype.hasOwnProperty.call(e,r)&&(t[r]=e[r]);var s=e.headers,o={};try{if(typeof Headers<"u"&&s instanceof Headers)s.forEach(function(i,p){S[p.toLowerCase()]||(o[p]=i)});else if(Array.isArray(s))s.forEach(function(i){i&&!S[String(i[0]).toLowerCase()]&&(o[i[0]]=i[1])});else for(r in s)Object.prototype.hasOwnProperty.call(s,r)&&!S[r.toLowerCase()]&&(o[r]=s[r])}catch{return e}return t.headers=o,t}function E(e){if(a.net.state!==e){if(a.net.state=e,e==="ok"){x("net");return}e==="cors-blocked"?x("net"):e==="unreachable"&&l("net","warn","\u0627\u0631\u062A\u0628\u0627\u0637 \u0628\u0627 tsetmc \u0628\u0631\u0642\u0631\u0627\u0631 \u0646\u0645\u06CC\u200C\u0634\u0648\u062F \u2014 \u0627\u06CC\u0646\u062A\u0631\u0646\u062A \u06CC\u0627 \u062F\u0633\u062A\u0631\u0633\u06CC \u0628\u0647 tsetmc.com \u0631\u0627 \u0628\u0631\u0631\u0633\u06CC \u06A9\u0646\u06CC\u062F. \u0628\u0627 \u0628\u0631\u0642\u0631\u0627\u0631\u06CC \u0627\u0631\u062A\u0628\u0627\u0637 \u062E\u0648\u062F\u06A9\u0627\u0631 \u0627\u062F\u0627\u0645\u0647 \u0645\u06CC\u200C\u062F\u0647\u062F.",[])}}function U(e){g||!u||(g=!0,u(e,{mode:"no-cors",cache:"no-store"}).then(function(){a.net.ok===0&&E("cors-blocked")},function(){a.net.ok===0&&E("unreachable")}).then(function(){g=!1}))}function W(e){a.net.streak=0,e&&e.ok?(a.net.ok++,E("ok")):a.net.http++}function T(e,t){t&&t.name==="AbortError"||(a.net.fail++,a.net.streak++,a.net.ok===0&&a.net.streak>=I&&U(e))}u&&(window.fetch=function(e,t){if(!K(e))return u(e,t);var r=M(e),s;try{s=u(e,G(t))}catch(o){throw T(r,o),o}return s.then(function(o){return W(o),o},function(o){throw T(r,o),o})});var b=[];window.addEventListener("error",function(e){b.push(String(e&&e.message||e).slice(0,160))}),window.addEventListener("unhandledrejection",function(e){b.push("promise: "+String(e&&e.reason).slice(0,160))});function X(){var e=[];function t(r,s){var o=!1;try{o=!!s()}catch{}e.push(r+(o?"\u2713":"\u2717"))}return t("layer",function(){return window.CSS&&CSS.supports&&CSS.supports("@layer x{}")||window.CSSLayerBlockRule}),t("has",function(){return CSS.supports("selector(:has(*))")}),t("color-mix",function(){return CSS.supports("color","color-mix(in srgb, red 50%, blue)")}),t("fetch",function(){return window.fetch}),e.join(" ")}setTimeout(function(){if(!document.getElementById("tsext-host")){var e="\u067E\u0646\u0644 \u0628\u0627\u0644\u0627 \u0646\u06CC\u0627\u0645\u062F. "+(b.length?"\u062E\u0637\u0627: "+b.slice(0,3).join(" | ")+" \u2014 ":"")+"\u0645\u0631\u0648\u0631\u06AF\u0631: "+X()+" \u2014 "+(navigator.userAgent||"").slice(0,110);l("boot","warn",e,[])}},8e3);var O="tsext-web-reloaded-for";function Y(e){try{return sessionStorage.getItem(e)}catch{return null}}function $(e,t){try{sessionStorage.setItem(e,t)}catch{}}function L(){var e=!1;function t(){e||(e=!0,location.reload())}try{u(location.href,{cache:"reload"}).then(t,t),setTimeout(t,2500)}catch{t()}}function q(e){return e&&e.version?" ("+e.version+")":""}function w(e){!y||!u||u("version.json?t="+Date.now(),{cache:"no-store"}).then(function(t){return t.ok?t.json():null}).then(function(t){if(a.update.checks++,!(!t||!t.build)){if(a.update.remoteBuild=t.build,a.update.remoteVersion=t.version||"",t.build===y){a.update.available=!1,x("update");return}if(a.update.available=!0,e&&Y(O)!==t.build){$(O,t.build),L();return}a.update.dismissedFor!==t.build&&l("update","info","\u0646\u0633\u062E\u0647\u0654 \u062C\u062F\u06CC\u062F \u062F\u0633\u062A\u06CC\u0627\u0631"+q(t)+" \u0622\u0645\u0627\u062F\u0647 \u0627\u0633\u062A.",[{label:"\u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC",onClick:function(){L()}},{label:"\u0628\u0639\u062F\u0627\u064B",ghost:!0,onClick:function(){a.update.dismissedFor=t.build,x("update")}}])}}).catch(function(t){try{console.warn("[web-adapter] update check failed:",t)}catch{}})}w(!0),setInterval(function(){document.hidden||w(!1)},B),document.addEventListener("visibilitychange",function(){document.hidden||w(!1)}),window.addEventListener("online",function(){w(!1)})})();
+/* ============================================================================
+   web-adapter — پل نازک بین کد مشترک پنل (content.js) و مرورگر معمولی
+   ۱) شیم chrome.runtime.getManifest (نام و نسخه) برای کد مشترک
+   ۲) عنوان صفحه و برچسب نسخه (نسخه همیشه 1.0.0 است)
+   ۳) حذف سرآیندهای cache-control و pragma از درخواست‌های tsetmc تا مرورگر
+      درخواست پیش‌پرواز CORS نفرستد
+   ۴) پیام عیب‌یابی راه‌اندازی، اگر پنل تا ۸ ثانیه بالا نیامد
+   پیام «قطع یا ناپایدار بودن اتصال» عمداً وجود ندارد.
+   ============================================================================ */
+(function () {
+  "use strict";
+  if (window.__tsextWebAdapter) return;
+
+  var root = document.documentElement;
+  var BUILD = root.getAttribute("data-tsext-build") || "";
+  var VERSION = root.getAttribute("data-tsext-version") || "";
+  var APP_NAME = "دستیار آپشن";
+  var FONT = "Vazirmatn,Tahoma,Arial,sans-serif";
+
+  window.__tsextWebAdapter = { build: BUILD, version: VERSION };
+
+  /* ── ۱) شیم manifest: کد مشترک نسخه را از chrome.runtime.getManifest() می‌خواند ── */
+  try {
+    var chromeObj = window.chrome;
+    if (!chromeObj || typeof chromeObj !== "object") {
+      chromeObj = {};
+      window.chrome = chromeObj;
+    }
+    if (!chromeObj.runtime) chromeObj.runtime = {};
+    if (typeof chromeObj.runtime.getManifest !== "function") {
+      chromeObj.runtime.getManifest = function () {
+        return { manifest_version: 3, name: APP_NAME, version: VERSION || "0.0.0" };
+      };
+    }
+  } catch (e) {}
+
+  /* ── ۲) عنوان صفحه و برچسب نسخه ── */
+  function showVersion() {
+    try {
+      if (!VERSION) return;
+      document.title = APP_NAME + " — v" + VERSION;
+      var badge = document.getElementById("tsext-version-badge");
+      if (!badge) {
+        badge = document.createElement("div");
+        badge.id = "tsext-version-badge";
+        badge.setAttribute("dir", "ltr");
+        badge.style.cssText =
+          "position:fixed;bottom:8px;left:10px;z-index:99999;font:11px/1.4 " + FONT +
+          ";opacity:.55;pointer-events:none;user-select:none;color:inherit";
+        (document.body || document.documentElement).appendChild(badge);
+      }
+      badge.textContent = "v" + VERSION;
+    } catch (e) {}
+  }
+  function showVersionTwice() {
+    showVersion();
+    setTimeout(showVersion, 500);
+  }
+  if (document.readyState === "complete") showVersionTwice();
+  else window.addEventListener("load", showVersionTwice, { once: true });
+
+  /* ── ۳) درخواست‌های tsetmc بدون سرآیند کش (پیش‌پرواز CORS نمی‌خواهد) ── */
+  var TSETMC_HOST = /(^|\.)tsetmc\.com$/i;
+  var DROP_HEADERS = { "cache-control": 1, pragma: 1 };
+  var nativeFetch = typeof window.fetch === "function" ? window.fetch.bind(window) : null;
+
+  function isTsetmc(input) {
+    try {
+      var url = typeof input === "string" ? input : (input && input.url) || String(input);
+      return TSETMC_HOST.test(new URL(url, location.href).hostname);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function withoutCacheHeaders(init) {
+    if (!init || !init.headers) return init;
+    var copy = {};
+    var key;
+    for (key in init) if (Object.prototype.hasOwnProperty.call(init, key)) copy[key] = init[key];
+    var src = init.headers;
+    var kept = {};
+    try {
+      if (typeof Headers !== "undefined" && src instanceof Headers) {
+        src.forEach(function (value, name) {
+          if (!DROP_HEADERS[name.toLowerCase()]) kept[name] = value;
+        });
+      } else if (Array.isArray(src)) {
+        src.forEach(function (pair) {
+          if (pair && !DROP_HEADERS[String(pair[0]).toLowerCase()]) kept[pair[0]] = pair[1];
+        });
+      } else {
+        for (key in src) {
+          if (Object.prototype.hasOwnProperty.call(src, key) && !DROP_HEADERS[key.toLowerCase()]) kept[key] = src[key];
+        }
+      }
+    } catch (e) {
+      return init;
+    }
+    copy.headers = kept;
+    return copy;
+  }
+
+  if (nativeFetch) {
+    window.fetch = function (input, init) {
+      return isTsetmc(input) ? nativeFetch(input, withoutCacheHeaders(init)) : nativeFetch(input, init);
+    };
+  }
+
+  /* ── ۴) پیام عیب‌یابی: پنل بالا نیامد ── */
+  var errors = [];
+  window.addEventListener("error", function (e) {
+    errors.push(String((e && e.message) || e).slice(0, 160));
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    errors.push("promise: " + String(e && e.reason).slice(0, 160));
+  });
+
+  function browserFeatures() {
+    var out = [];
+    function check(name, test) {
+      var ok = false;
+      try { ok = !!test(); } catch (e) {}
+      out.push(name + (ok ? "✓" : "✗"));
+    }
+    check("layer", function () { return (window.CSS && CSS.supports && CSS.supports("@layer x{}")) || window.CSSLayerBlockRule; });
+    check("has", function () { return CSS.supports("selector(:has(*))"); });
+    check("color-mix", function () { return CSS.supports("color", "color-mix(in srgb, red 50%, blue)"); });
+    check("fetch", function () { return window.fetch; });
+    return out.join(" ");
+  }
+
+  /* کارت پیام در لایهٔ بالای مرورگر (popover)؛ با استایل درون‌خطی تا حتی اگر CSS برنامه نیامده باشد دیده شود */
+  function showNotice(text) {
+    if (!document.body) return;
+    var box = document.getElementById("tsext-web-notices");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "tsext-web-notices";
+      box.setAttribute("dir", "rtl");
+      box.setAttribute("role", "status");
+      if (typeof box.showPopover === "function") box.setAttribute("popover", "manual");
+      box.style.cssText =
+        "position:fixed;inset:auto auto 14px 50%;transform:translateX(-50%);z-index:2147483647;margin:0;padding:0;" +
+        "border:0;background:transparent;overflow:visible;width:max-content;max-width:min(94vw,640px);" +
+        "display:flex;flex-direction:column;align-items:center;pointer-events:none;direction:rtl;font-family:" + FONT;
+      document.body.appendChild(box);
+    }
+    box.textContent = "";
+    var card = document.createElement("div");
+    card.className = "tsw warn";
+    card.style.cssText =
+      "pointer-events:auto;padding:9px 14px;border-radius:10px;font-size:12.5px;line-height:1.8;font-weight:700;" +
+      "color:#f3f6fb;background:#111a27;border:1px solid #f59e0b;box-shadow:0 8px 28px rgba(0,0,0,.45);font-family:" + FONT;
+    card.textContent = text;
+    box.appendChild(card);
+    try {
+      if (box.hasAttribute("popover") && !box.matches(":popover-open")) box.showPopover();
+    } catch (e) {}
+  }
+
+  setTimeout(function () {
+    if (document.getElementById("tsext-host")) return;
+    showNotice(
+      "پنل بالا نیامد. " +
+        (errors.length ? "خطا: " + errors.slice(0, 3).join(" | ") + " — " : "") +
+        "مرورگر: " + browserFeatures() + " — " + (navigator.userAgent || "").slice(0, 110)
+    );
+  }, 8000);
+})();
